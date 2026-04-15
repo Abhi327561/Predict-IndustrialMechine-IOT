@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { useDashboardStore } from "@/store/use-dashboard-store";
 import { cn } from "@/lib/utils";
+import ChatBot from "@/components/dashboard/ChatBot";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { isSidebarCollapsed } = useDashboardStore();
@@ -38,6 +39,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Header />
         <main className="min-h-[calc(100vh-64px)] px-4 py-5 sm:px-6">{children}</main>
         <Footer />
+        <ChatBot />
       </div>
     </div>
   );

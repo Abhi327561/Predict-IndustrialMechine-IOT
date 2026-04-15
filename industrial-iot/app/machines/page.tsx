@@ -3,6 +3,7 @@
 import { Card } from "@/components/ui/card";
 import { MachineCard } from "@/components/dashboard/machine-card";
 import { useMachines } from "@/hooks/use-dashboard-data";
+import type { MachineTwin } from "@/types";
 
 export default function MachinesPage() {
   const { data: machines = [] } = useMachines();
@@ -16,7 +17,7 @@ export default function MachinesPage() {
         </p>
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
-        {machines.map((machine) => (
+        {machines.map((machine: MachineTwin) => (
           <MachineCard key={machine.id} machine={machine} />
         ))}
       </div>

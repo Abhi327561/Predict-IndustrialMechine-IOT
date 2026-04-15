@@ -39,6 +39,23 @@ export function Header() {
       .join(" / ");
   }, [pathname, plant]);
 
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) {
+    return (
+      <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-slate-950/80 px-4 py-3 backdrop-blur-xl sm:px-6">
+        <div className="flex h-10 items-center justify-between">
+          <div className="w-48 h-4 bg-slate-800 animate-pulse rounded" />
+          <div className="flex gap-2">
+            <div className="w-8 h-8 bg-slate-800 animate-pulse rounded-full" />
+            <div className="w-8 h-8 bg-slate-800 animate-pulse rounded-full" />
+          </div>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-slate-950/80 px-4 py-3 backdrop-blur-xl sm:px-6">
       <div className="flex items-center justify-between gap-3">

@@ -11,6 +11,14 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 120
     cors_origins: str = "http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001"
 
+    # MQTT (HiveMQ) Settings
+    mqtt_host: str = "broker.hivemq.com"
+    mqtt_port: int = 1883
+    mqtt_topic: str = "predictx/industrial/sensors"
+    mqtt_use_tls: bool = False
+    mqtt_username: str | None = None
+    mqtt_password: str | None = None
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]

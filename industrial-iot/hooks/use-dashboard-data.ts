@@ -3,14 +3,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { alerts, machineTwins, predictionRisks, sensors } from "@/lib/mock-data";
 import { analyticsApi, machineApi, predictionApi, sensorApi } from "@/services/api";
+import type { AlertRecord, MachineTwin, PredictionRisk, SensorReading } from "@/types";
 
 export function useSensorTelemetry() {
-  return useQuery({
+  return useQuery<SensorReading[]>({
     queryKey: ["sensor-live"],
     queryFn: async () => {
       try {
         const response = await sensorApi.live();
-        return response.data;
+        return response.data as SensorReading[];
       } catch {
         return sensors;
       }
@@ -20,12 +21,12 @@ export function useSensorTelemetry() {
 }
 
 export function usePredictions() {
-  return useQuery({
+  return useQuery<PredictionRisk[]>({
     queryKey: ["predictions"],
     queryFn: async () => {
       try {
         const response = await predictionApi.failure();
-        return response.data;
+        return response.data as PredictionRisk[];
       } catch {
         return predictionRisks;
       }
@@ -35,12 +36,12 @@ export function usePredictions() {
 }
 
 export function usePredictiveAlerts() {
-  return useQuery({
+  return useQuery<AlertRecord[]>({
     queryKey: ["predictive-alerts"],
     queryFn: async () => {
       try {
         const response = await predictionApi.alerts();
-        return response.data.activeAlerts ?? response.data;
+        return (response.data.activeAlerts ?? response.data) as AlertRecord[];
       } catch {
         return alerts;
       }
@@ -49,12 +50,12 @@ export function usePredictiveAlerts() {
 }
 
 export function useMachines() {
-  return useQuery({
+  return useQuery<MachineTwin[]>({
     queryKey: ["machines"],
     queryFn: async () => {
       try {
         const response = await machineApi.list();
-        return response.data;
+        return response.data as MachineTwin[];
       } catch {
         return machineTwins.slice(0, 1);
       }
